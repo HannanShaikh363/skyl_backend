@@ -1,0 +1,52 @@
+const express = require("express");
+
+const userRoutes = require("./users");
+const authRoutes = require("./auth");
+const brandTypeRoutes = require("./brandType");
+const brandRoutes = require("./brand");
+const surveyRoutes = require("./survey");
+const taskRoutes = require("./task");
+const taskTypeRoutes = require("./taskType");
+const goalRoutes = require("./goal");
+const collectionRoutes = require("./collection");
+const factoryRoutes = require("./factory");
+const printingMethodsRoutes = require("./printingMethods");
+const fabricTypesRoutes = require("./fabricTypes");
+const colorsRoutes = require("./colors");
+const categoryRoutes = require('./categories');
+const productRoutes = require('./products');
+const sizeRoutes = require('./size');
+const weightRoutes = require('./weights');
+const genderRoutes = require('./genders');
+const orderRoutes = require('./order');
+const quotationRoutes = require('./quotation');
+const chatRoutes = require('./chatWithAdminRoutes');
+const chatFactoryRoutes = require('./chatWithFactoryRoutes');
+const factroyAdminChatRoutes = require('./factoryChatWithAdminRoutes');
+const router = express.Router();
+
+router.use("/v1/user", userRoutes);
+router.use("/v1/auth", authRoutes);
+router.use("/v1/brand-types", brandTypeRoutes);
+router.use("/v1/brand", brandRoutes);
+router.use("/v1/survey", surveyRoutes);
+router.use("/v1/task-types", taskTypeRoutes);
+router.use("/v1/task", taskRoutes);
+router.use("/v1/goal",goalRoutes);
+router.use("/v1/collection",collectionRoutes);
+router.use("/v1/factory",factoryRoutes);
+router.use("/v1/printing-methods",printingMethodsRoutes);
+router.use("/v1/fabric-types",fabricTypesRoutes);
+router.use("/v1/colors",colorsRoutes);
+router.use("/v1/category",categoryRoutes);
+router.use("/v1/products",productRoutes)
+router.use("/v1/size",sizeRoutes);
+router.use("/v1/weight",weightRoutes);
+router.use("/v1/gender",genderRoutes);
+router.use("/v1/order",orderRoutes);
+router.use("/v1/quotation",quotationRoutes);
+router.use("/v1/chat",chatRoutes);
+router.use("/v1/chatFactory",chatFactoryRoutes);
+router.use("/v1/chatAdmin",factroyAdminChatRoutes);
+
+module.exports = router;

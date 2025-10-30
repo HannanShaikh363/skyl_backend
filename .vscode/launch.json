@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Launch Program with Nodemon",
+            "runtimeExecutable": "npx",
+            "runtimeArgs": [
+                "nodemon"
+            ],
+            "args": [
+                "${workspaceFolder}/app"
+            ],
+            "envFile": "${workspaceFolder}/.env.local",
+            "console": "integratedTerminal",
+            "restart": true,
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+const express = require("express");
+const {signUp, logIn, loginGuest, logOut, verifyOtp, resendOtp, resetPassword,deleteAccount, modifyUser, lov, updateProfile, refreshToken, changePassword} = require("../controller/auth");
+const {requireSignIn } = require("../middleware/authMiddleware");
+const {setUploadFolder } = require("../middleware/middleware");
+const {profilePicUpload} = require("../helper/upload");
+const router = express.Router();
+router.post("/signup",setUploadFolder('user'), profilePicUpload, signUp);
+router.post("/login",logIn);
+router.post("/login-guest",loginGuest);
+router.post("/logout", requireSignIn ,logOut);
+router.post("/verify-otp",verifyOtp);
+router.post("/resend-otp",resendOtp);
+router.post("/forgot-password",resendOtp);
+router.post("/reset-password",resetPassword);
+router.post("/change-password", requireSignIn ,changePassword);
+router.post("/modify-user", requireSignIn ,modifyUser);
+router.delete("/delete-account", requireSignIn ,deleteAccount);
+router.post("/refresh-token",refreshToken);
+router.patch("/profile-update",requireSignIn,setUploadFolder('user'),profilePicUpload,updateProfile);
+router.get('/lov',lov);
+
+module.exports = router;
